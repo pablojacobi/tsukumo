@@ -173,6 +173,8 @@ supone la tabla configurada.
 
 ## Configuración
 
+`python -m nucleo --version` muestra la versión instalada y termina sin leer la configuración ni iniciar el servidor.
+
 Para los comandos de este README hacen falta `uv`; para las pruebas, además, Node y
 un JDK. Cada bloque se corre desde la raíz del repositorio.
 

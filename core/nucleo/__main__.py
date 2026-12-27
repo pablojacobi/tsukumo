@@ -12,7 +12,7 @@ import signal
 import sys
 from zoneinfo import ZoneInfo
 
-from . import asistente, idiomas
+from . import __version__, asistente, idiomas
 from .config import check_port, load_config
 from .devices import enroll, revoke
 from .health import check as check_health
@@ -108,6 +108,7 @@ def _check_data_dir(data_dir: Path) -> None:
 
 def _parse(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="nucleo")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("--enroll", nargs="?", const="", default=None)
     parser.add_argument("--revoke", nargs="?", const="", default=None)
     parser.add_argument("--data")

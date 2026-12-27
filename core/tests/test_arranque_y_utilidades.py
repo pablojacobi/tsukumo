@@ -17,6 +17,7 @@ import pytest
 from cryptography import x509
 
 from nucleo import __main__ as arranque
+from nucleo import __version__
 from nucleo import config as config_mod
 from nucleo import gemini_live, live, tablas
 from nucleo import redact
@@ -33,6 +34,15 @@ from nucleo.fsutil import write_private
 from nucleo.tlsutil import load_or_create
 
 from test_core import start_core
+
+
+def test_version_sin_configuracion(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(SystemExit) as salida:
+        arranque.main(["--version"])
+    assert salida.value.code == 0
+    assert capsys.readouterr() == (f"nucleo {__version__}\n", "")
+    assert not list(tmp_path.iterdir())
 
 
 def _hex_token(value: int) -> str:
